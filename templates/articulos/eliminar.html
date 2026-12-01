@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titulo %}Eliminar artículo · Periódico{% endblock titulo %}
+
+{% block contenido %}
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 text-danger mb-3">Eliminar artículo</h1>
+          <p>¿Seguro que quieres eliminar <strong>"{{ articulo.titulo }}"</strong>? Esta acción no se puede deshacer.</p>
+          <form method="post">
+            {% csrf_token %}
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-danger">Eliminar</button>
+              <a href="{{ articulo.get_absolute_url }}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock contenido %}

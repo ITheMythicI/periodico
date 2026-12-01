@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis artículos · Periódico{% endblock titulo %}
+
+{% block contenido %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">Mis artículos</h1>
+    <a href="{% url 'articulo_nuevo' %}" class="btn btn-primary">+ Nuevo artículo</a>
+  </div>
+
+  {% for articulo in articulos %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center bg-white">
+        <a href="{{ articulo.get_absolute_url }}" class="fw-bold fs-5 text-decoration-none">
+          {{ articulo.titulo }}
+        </a>
+        <span class="text-muted small">{{ articulo.fecha|date:"j \d\e F \d\e Y, H:i" }}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-text mb-0">{{ articulo.cuerpo|truncatewords:35 }}</p>
+      </div>
+      <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+        <span class="badge text-bg-secondary">
+          {% with total=articulo.comentarios.count %}
+            {{ total }} comentario{{ total|pluralize }}
+          {% endwith %}
+        </span>
+        <div>
+          <a href="{{ articulo.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Ver</a>
+          <a href="{% url 'articulo_editar' articulo.pk %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+          <a href="{% url 'articulo_eliminar' articulo.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="alert alert-info">
+      Todavía no has escrito ningún artículo.
+      <a href="{% url 'articulo_nuevo' %}" class="alert-link">Escribe el primero</a>.
+    </div>
+  {% endfor %}
+{% endblock contenido %}
