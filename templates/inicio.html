@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio · Periódico{% endblock titulo %}
+
+{% block contenido %}
+  <div class="p-5 mb-4 bg-body-tertiary rounded-3 border shadow-sm">
+    <h1 class="display-5 fw-bold">Periódico</h1>
+    {% if user.is_authenticated %}
+      <p class="fs-4">
+        Hola, {{ user.username }}{% if user.edad %} ({{ user.edad }} años){% endif %}.
+      </p>
+      <p class="text-muted">Explora las últimas noticias publicadas o redacta un nuevo artículo.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'articulo_lista' %}" class="btn btn-primary btn-lg">Ver artículos</a>
+        <a href="{% url 'articulo_nuevo' %}" class="btn btn-outline-primary btn-lg">Escribir artículo</a>
+      </div>
+    {% else %}
+      <p class="fs-4">Noticias, opiniones y artículos de nuestra comunidad.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'registro' %}" class="btn btn-primary btn-lg">Crear una cuenta</a>
+        <a href="{% url 'articulo_lista' %}" class="btn btn-outline-secondary btn-lg">Ver artículos</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock contenido %}
